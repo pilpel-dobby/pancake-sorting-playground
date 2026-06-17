@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מעבדת הפנקייקים</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+    :root {
+      --bg: #f4efe3;
+      --ink: #2d2419;
+      --muted: #776754;
+      --panel: rgba(255, 248, 235, 0.84);
+      --panel-strong: rgba(255, 252, 245, 0.96);
+      --line: rgba(88, 64, 34, 0.16);
+      --accent: #d8672b;
+      --accent-strong: #b24d17;
+      --accent-soft: rgba(216, 103, 43, 0.12);
+      --olive: #486445;
+      --olive-soft: rgba(72, 100, 69, 0.14);
+      --berry: #8f3958;
+      --shadow: 0 22px 55px rgba(75, 48, 19, 0.15);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Heebo", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 210, 170, 0.9), transparent 34%),
+        radial-gradient(circle at top right, rgba(241, 189, 149, 0.55), transparent 30%),
+        linear-gradient(180deg, #fbf4e6 0%, #efe0c5 100%);
+      padding: 24px;
+    }
+
+    .page {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216, 103, 43, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--berry);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 0.95;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 70ch;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 20px;
+    }
+
+    .controls {
+      display: grid;
+      gap: 18px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .mode-grid,
+    .stats-grid,
+    .button-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mode-grid,
+    .button-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mode-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .mode-card.active {
+      border-color: rgba(216, 103, 43, 0.45);
+      background: rgba(255, 246, 234, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .mode-card strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 1rem;
+    }
+
+    .mode-card span,
+    .hint,
+    .mini-note {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.45;
+    }
+
+    label,
+    select,
+    input,
+    button {
+      font: inherit;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-weight: 700;
+    }
+
+    select,
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--panel-strong);
+      color: var(--ink);
+    }
+
+    button {
+      border: 0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease, background 0.18s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #fff9f2;
+      font-weight: 800;
+    }
+
+    .secondary {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .ghost {
+      background: rgba(72, 100, 69, 0.1);
+      color: var(--olive);
+      font-weight: 700;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(88, 64, 34, 0.08);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .stat-value {
+      margin-top: 4px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .board {
+      display: grid;
+      gap: 18px;
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(88, 64, 34, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--muted);
+    }
+
+    .status-pill[data-tone="ok"] {
+      color: var(--olive);
+      background: var(--olive-soft);
+    }
+
+    .status-pill[data-tone="warn"] {
+      color: var(--berry);
+      background: rgba(143, 57, 88, 0.1);
+    }
+
+    .play-area {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 18px;
+    }
+
+    .stack-card,
+    .side-card {
+      background: rgba(255, 253, 249, 0.74);
+      border-radius: 24px;
+      border: 1px solid rgba(88, 64, 34, 0.1);
+      padding: 18px;
+    }
+
+    .stack-zone {
+      min-height: 520px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px 12px 12px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 245, 228, 0.86), rgba(244, 228, 197, 0.72)),
+        repeating-linear-gradient(180deg, transparent 0 36px, rgba(133, 96, 40, 0.04) 36px 37px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stack-zone::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 170px;
+      height: 16px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(72, 57, 32, 0.16);
+      filter: blur(8px);
+      z-index: 0;
+    }
+
+    .stack {
+      width: min(100%, 460px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pancake {
+      position: relative;
+      height: 56px;
+      border: 1px solid rgba(113, 67, 31, 0.18);
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, #f6c76f 0%, #efab4e 52%, #e08d34 100%);
+      box-shadow:
+        inset 0 5px 8px rgba(255, 236, 176, 0.45),
+        inset 0 -6px 8px rgba(161, 91, 30, 0.22),
+        0 10px 18px rgba(113, 67, 31, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      animation: slideUp 320ms ease both;
+    }
+
+    .pancake:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow:
+        inset 0 5px 8px rgba(255, 236, 176, 0.45),
+        inset 0 -6px 8px rgba(161, 91, 30, 0.22),
+        0 14px 24px rgba(113, 67, 31, 0.2);
+    }
+
+    .pancake.active-flip {
+      filter: saturate(1.15);
+      transform: translateX(-8px);
+    }
+
+    .pancake-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      color: rgba(74, 43, 11, 0.88);
+      text-shadow: 0 1px 0 rgba(255, 248, 226, 0.5);
+    }
+
+    .tag {
+      background: rgba(255, 248, 233, 0.72);
+      border: 1px solid rgba(98, 67, 30, 0.12);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+    }
+
+    .side-card {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .move-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 42px;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(216, 103, 43, 0.1);
+      color: var(--accent-strong);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .editor-panel {
+      display: none;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 247, 233, 0.82);
+      border: 1px dashed rgba(216, 103, 43, 0.26);
+    }
+
+    .editor-panel.visible {
+      display: grid;
+    }
+
+    .legend {
+      display: grid;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(88, 64, 34, 0.08);
+    }
+
+    .legend div {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.92rem;
+    }
+
+    .loading-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(88, 64, 34, 0.08);
+      overflow: hidden;
+    }
+
+    .loading-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #efab4e, #d8672b);
+      transition: width 0.12s linear;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .layout,
+      .play-area {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        position: static;
+      }
+
+      .stack-zone {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Pancake Sorting Playground</div>
+      <h1>מעבדת הפנקייקים</h1>
+      <p>
+        לוח ניסוי קטן לבעיית סידור הפנקייקים. אפשר לשחק כבן אדם שמנסה לפתור ערימה בכמה שפחות הפיכות,
+        ואפשר גם לבנות חידה ולמדוד כמה קשה היא למחשב שפועל בצורה מיטבית.
+      </p>
+    </section>
+
+    <section class="layout">
+      <aside class="panel controls">
+        <div>
+          <h2 class="section-title">מצב משחק</h2>
+          <div class="mode-grid">
+            <button class="mode-card active" data-mode="solve" type="button">
+              <strong>מצב פתרון</strong>
+              <span>המחשב מגריל ערימה, ואתה מנסה ליישר אותה במינימום מהלכים.</span>
+            </button>
+            <button class="mode-card" data-mode="build" type="button">
+              <strong>מצב בניית חידה</strong>
+              <span>אתה קובע את הסדר ובודק כמה מהלכים מחשב מיטבי יצטרך.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="count-select">כמות פנקייקים</label>
+          <select id="count-select">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5" selected>5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+          </select>
+          <div class="hint">עד 8 כדי לאפשר חישוב מיטבי מלא בתוך הדפדפן.</div>
+        </div>
+
+        <div class="button-grid">
+          <button id="restart-button" class="primary" type="button">חידה אקראית חדשה</button>
+          <button id="solve-button" class="secondary" type="button">הראה פתרון מיטבי</button>
+          <button id="hardest-button" class="ghost" type="button">טען חידה קשה במיוחד</button>
+        </div>
+
+        <div>
+          <h2 class="section-title">מדדים</h2>
+          <div class="stats-grid">
+            <div class="stat">
+              <div class="stat-label">מהלכים שלך</div>
+              <div class="stat-value" id="moves-value">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">קושי מיטבי</div>
+              <div class="stat-value" id="distance-value">-</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">שיא קושי ל-n</div>
+              <div class="stat-value" id="max-distance-value">-</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">חישוב</div>
+              <div class="stat-value" id="state-count-value">-</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel board">
+        <div class="status-bar">
+          <div>
+            <strong id="headline">מסדרים את הערימה</strong>
+            <div class="mini-note" id="subheadline">לחץ על פנקייק כדי להפוך את כל הערימה שמעליו.</div>
+          </div>
+          <div class="status-pill" id="status-pill" data-tone="ok">מוכן</div>
+        </div>
+
+        <div class="loading-bar" aria-hidden="true">
+          <div id="loading-fill" class="loading-fill"></div>
+        </div>
+
+        <div class="play-area">
+          <div class="stack-card">
+            <div class="stack-zone">
+              <div id="stack" class="stack"></div>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <div>
+              <h2 class="section-title">מסלול מיטבי</h2>
+              <div id="optimal-moves" class="move-list"></div>
+              <div class="hint">בפתרון מחשב, כל צ'יפ מייצג הפיכה של מספר הפנקייקים העליונים.</div>
+            </div>
+
+            <div class="editor-panel" id="editor-panel">
+              <div>
+                <h2 class="section-title">עריכה ידנית</h2>
+                <div class="hint">כתוב סדר מלמעלה למטה, למשל: <code>3,1,4,2,5</code></div>
+              </div>
+              <div class="field">
+                <input id="order-input" type="text" inputmode="numeric" autocomplete="off">
+              </div>
+              <button id="apply-order-button" class="secondary" type="button">החל סדר ידני</button>
+            </div>
+
+            <div class="legend">
+              <div><strong>מטרה מסודרת:</strong> 1 למעלה, הגדול ביותר למטה.</div>
+              <div><strong>כל קליק:</strong> הופך את כל הערימה מהקצה העליון עד הפנקייק שבחרת.</div>
+              <div><strong>במצב בנייה:</strong> אפשר לבנות ידנית ואז לבדוק אם הגעת למקרה קשה במיוחד.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const elements = {
+      countSelect: document.getElementById("count-select"),
+      restartButton: document.getElementById("restart-button"),
+      solveButton: document.getElementById("solve-button"),
+      hardestButton: document.getElementById("hardest-button"),
+      movesValue: document.getElementById("moves-value"),
+      distanceValue: document.getElementById("distance-value"),
+      maxDistanceValue: document.getElementById("max-distance-value"),
+      stateCountValue: document.getElementById("state-count-value"),
+      stack: document.getElementById("stack"),
+      optimalMoves: document.getElementById("optimal-moves"),
+      statusPill: document.getElementById("status-pill"),
+      headline: document.getElementById("headline"),
+      subheadline: document.getElementById("subheadline"),
+      loadingFill: document.getElementById("loading-fill"),
+      editorPanel: document.getElementById("editor-panel"),
+      orderInput: document.getElementById("order-input"),
+      applyOrderButton: document.getElementById("apply-order-button"),
+      modeCards: [...document.querySelectorAll(".mode-card")]
+    };
+
+    const state = {
+      mode: "solve",
+      count: 5,
+      stack: [],
+      moves: 0,
+      initialDistance: 0,
+      solving: false,
+      analysisCache: new Map(),
+      analysisInFlight: new Map()
+    };
+
+    function sortedStack(n) {
+      return Array.from({ length: n }, (_, index) => index + 1);
+    }
+
+    function encode(stack) {
+      return stack.join(",");
+    }
+
+    function decode(key) {
+      return key.split(",").map(Number);
+    }
+
+    function isSorted(stack) {
+      return stack.every((value, index) => value === index + 1);
+    }
+
+    function flipStack(stack, count) {
+      return [...stack.slice(0, count).reverse(), ...stack.slice(count)];
+    }
+
+    function factorial(n) {
+      let value = 1;
+      for (let i = 2; i <= n; i += 1) value *= i;
+      return value;
+    }
+
+    function randomStack(n) {
+      const stack = sortedStack(n);
+      for (let i = stack.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [stack[i], stack[j]] = [stack[j], stack[i]];
+      }
+      if (isSorted(stack)) {
+        [stack[0], stack[1]] = [stack[1], stack[0]];
+      }
+      return stack;
+    }
+
+    function setStatus(message, tone = "ok") {
+      elements.statusPill.textContent = message;
+      elements.statusPill.dataset.tone = tone;
+    }
+
+    function updateModeButtons() {
+      for (const card of elements.modeCards) {
+        card.classList.toggle("active", card.dataset.mode === state.mode);
+      }
+    }
+
+    async function ensureAnalysis(n) {
+      if (state.analysisCache.has(n)) {
+        return state.analysisCache.get(n);
+      }
+
+      if (state.analysisInFlight.has(n)) {
+        return state.analysisInFlight.get(n);
+      }
+
+      const promise = buildAnalysis(n);
+      state.analysisInFlight.set(n, promise);
+      const result = await promise;
+      state.analysisInFlight.delete(n);
+      state.analysisCache.set(n, result);
+      return result;
+    }
+
+    async function buildAnalysis(n) {
+      const totalStates = factorial(n);
+      const start = sortedStack(n);
+      const queue = [start];
+      const distances = new Map([[encode(start), 0]]);
+      const hardestStates = [encode(start)];
+      let maxDistance = 0;
+      let head = 0;
+      elements.loadingFill.style.width = "0%";
+      setStatus("מחשב את כל המצבים...", "warn");
+
+      while (head < queue.length) {
+        const batchLimit = Math.min(head + 450, queue.length);
+        while (head < batchLimit) {
+          const current = queue[head];
+          const currentKey = encode(current);
+          const currentDistance = distances.get(currentKey);
+          head += 1;
+
+          for (let flipSize = 2; flipSize <= n; flipSize += 1) {
+            const next = flipStack(current, flipSize);
+            const nextKey = encode(next);
+            if (!distances.has(nextKey)) {
+              const distance = currentDistance + 1;
+              distances.set(nextKey, distance);
+              queue.push(next);
+              if (distance > maxDistance) {
+                maxDistance = distance;
+                hardestStates.length = 0;
+                hardestStates.push(nextKey);
+              } else if (distance === maxDistance) {
+                hardestStates.push(nextKey);
+              }
+            }
+          }
+        }
+
+        const progress = (distances.size / totalStates) * 100;
+        elements.loadingFill.style.width = `${progress.toFixed(2)}%`;
+        elements.stateCountValue.textContent = `${distances.size.toLocaleString("he-IL")} / ${totalStates.toLocaleString("he-IL")}`;
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+
+      elements.loadingFill.style.width = "100%";
+      setStatus("מפת הקושי מוכנה", "ok");
+
+      return {
+        distances,
+        hardestStates,
+        maxDistance,
+        totalStates
+      };
+    }
+
+    function getAnalysisForCurrentState() {
+      return state.analysisCache.get(state.count);
+    }
+
+    function getDistance(stack) {
+      const analysis = getAnalysisForCurrentState();
+      return analysis ? analysis.distances.get(encode(stack)) : undefined;
+    }
+
+    function getOptimalPath(stack) {
+      const analysis = getAnalysisForCurrentState();
+      if (!analysis) return [];
+      let current = [...stack];
+      let distance = analysis.distances.get(encode(current));
+      const path = [];
+
+      while (distance > 0) {
+        let chosenFlip = null;
+        for (let flipSize = 2; flipSize <= state.count; flipSize += 1) {
+          const candidate = flipStack(current, flipSize);
+          const candidateDistance = analysis.distances.get(encode(candidate));
+          if (candidateDistance === distance - 1) {
+            chosenFlip = flipSize;
+            current = candidate;
+            distance = candidateDistance;
+            path.push(chosenFlip);
+            break;
+          }
+        }
+
+        if (chosenFlip === null) {
+          break;
+        }
+      }
+
+      return path;
+    }
+
+    function syncEditorInput() {
+      elements.orderInput.value = state.stack.join(",");
+    }
+
+    function updateTexts() {
+      elements.headline.textContent = state.mode === "solve" ? "מסדרים את הערימה" : "בונים חידה למחשב";
+      elements.subheadline.textContent = state.mode === "solve"
+        ? "לחץ על פנקייק כדי להפוך את כל הערימה שמעליו."
+        : "אפשר לשנות את הסדר ידנית, או ליצור אותו דרך הפיכות כמו בשלב פתרון.";
+
+      elements.restartButton.textContent = state.mode === "solve" ? "חידה אקראית חדשה" : "חזור לערימה מסודרת";
+      elements.hardestButton.style.display = state.mode === "build" ? "block" : "none";
+      elements.editorPanel.classList.toggle("visible", state.mode === "build");
+    }
+
+    function updateStats() {
+      const analysis = getAnalysisForCurrentState();
+      const distance = getDistance(state.stack);
+      elements.movesValue.textContent = state.moves.toLocaleString("he-IL");
+      elements.distanceValue.textContent = distance ?? "-";
+      elements.maxDistanceValue.textContent = analysis ? analysis.maxDistance : "-";
+      if (analysis) {
+        elements.stateCountValue.textContent = `${analysis.totalStates.toLocaleString("he-IL")} מצבים`;
+      }
+    }
+
+    function renderOptimalPath() {
+      const path = getOptimalPath(state.stack);
+      elements.optimalMoves.innerHTML = "";
+      if (path.length === 0) {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.textContent = "מסודר";
+        elements.optimalMoves.append(chip);
+        return;
+      }
+
+      for (const move of path) {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.textContent = `הפוך ${move}`;
+        elements.optimalMoves.append(chip);
+      }
+    }
+
+    function renderStack(activeFlipSize = null) {
+      elements.stack.innerHTML = "";
+      const maxWidth = 360;
+      const minWidth = 130;
+      const spread = maxWidth - minWidth;
+
+      state.stack.forEach((value, index) => {
+        const pancake = document.createElement("button");
+        pancake.type = "button";
+        pancake.className = "pancake";
+        if (activeFlipSize !== null && index < activeFlipSize) {
+          pancake.classList.add("active-flip");
+        }
+
+        const ratio = state.count === 1 ? 1 : (value - 1) / (state.count - 1);
+        pancake.style.width = `${minWidth + ratio * spread}px`;
+        pancake.style.animationDelay = `${index * 32}ms`;
+        pancake.title = `הפוך את ${index + 1} הפנקייקים העליונים`;
+        pancake.addEventListener("click", () => performPlayerFlip(index + 1));
+
+        const label = document.createElement("span");
+        label.className = "pancake-label";
+        label.innerHTML = `<span class="tag">#${value}</span><span>${index + 1} מלמעלה</span>`;
+        pancake.append(label);
+        elements.stack.append(pancake);
+      });
+    }
+
+    async function animateFlip(flipSize) {
+      renderStack(flipSize);
+      await new Promise((resolve) => setTimeout(resolve, 170));
+      state.stack = flipStack(state.stack, flipSize);
+      renderAll();
+      await new Promise((resolve) => setTimeout(resolve, 90));
+    }
+
+    async function performPlayerFlip(flipSize) {
+      if (state.solving) return;
+      state.moves += 1;
+      await animateFlip(flipSize);
+      syncEditorInput();
+      postMoveUpdate();
+    }
+
+    function postMoveUpdate() {
+      updateStats();
+      renderOptimalPath();
+
+      const distance = getDistance(state.stack);
+      if (state.mode === "solve" && isSorted(state.stack)) {
+        const perfect = state.moves === state.initialDistance;
+        if (perfect) {
+          setStatus("פתרון מושלם", "ok");
+        } else {
+          setStatus(`סיימת ב-${state.moves} מהלכים`, "ok");
+        }
+        elements.subheadline.textContent = `הפתרון המיטבי לחידה המקורית היה ${state.initialDistance} מהלכים.`;
+        return;
+      }
+
+      if (state.mode === "build") {
+        const analysis = getAnalysisForCurrentState();
+        if (distance === analysis.maxDistance) {
+          setStatus("זו חידה קשה במיוחד", "ok");
+        } else {
+          setStatus(`למחשב יידרשו ${distance} מהלכים מיטביים`, "warn");
+        }
+      } else {
+        setStatus(distance === 0 ? "מסודר" : `נשארו לפחות ${distance} מהלכים מיטביים`, "ok");
+      }
+    }
+
+    function renderAll() {
+      updateTexts();
+      updateModeButtons();
+      updateStats();
+      syncEditorInput();
+      renderStack();
+      renderOptimalPath();
+    }
+
+    async function resetBoard() {
+      state.moves = 0;
+      await ensureAnalysis(state.count);
+      const analysis = getAnalysisForCurrentState();
+
+      if (state.mode === "solve") {
+        state.stack = randomStack(state.count);
+        state.initialDistance = getDistance(state.stack);
+        setStatus("חידה חדשה מוכנה", "ok");
+      } else {
+        state.stack = sortedStack(state.count);
+        state.initialDistance = 0;
+        setStatus(`הקושי המקסימלי ל-${state.count} הוא ${analysis.maxDistance}`, "ok");
+      }
+
+      elements.loadingFill.style.width = "100%";
+      renderAll();
+      postMoveUpdate();
+    }
+
+    async function showOptimalSolution() {
+      if (state.solving) return;
+      const path = getOptimalPath(state.stack);
+      if (!path.length) {
+        setStatus("הערימה כבר מסודרת", "ok");
+        return;
+      }
+
+      state.solving = true;
+      elements.solveButton.disabled = true;
+      setStatus("המחשב פותר...", "warn");
+
+      for (const move of path) {
+        await animateFlip(move);
+      }
+
+      state.solving = false;
+      elements.solveButton.disabled = false;
+      setStatus(`המחשב סיים ב-${path.length} מהלכים`, "ok");
+      updateStats();
+      renderOptimalPath();
+    }
+
+    function parseManualOrder(raw) {
+      const values = raw
+        .split(/[,\s-]+/)
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .map(Number);
+
+      const valid = values.length === state.count
+        && values.every((value) => Number.isInteger(value) && value >= 1 && value <= state.count)
+        && new Set(values).size === state.count;
+
+      return valid ? values : null;
+    }
+
+    async function applyManualOrder() {
+      if (state.mode !== "build" || state.solving) return;
+      const values = parseManualOrder(elements.orderInput.value);
+      if (!values) {
+        setStatus("הסדר הידני לא תקין", "warn");
+        syncEditorInput();
+        return;
+      }
+
+      state.stack = values;
+      state.moves = 0;
+      renderAll();
+      postMoveUpdate();
+    }
+
+    async function loadHardestPuzzle() {
+      if (state.mode !== "build" || state.solving) return;
+      await ensureAnalysis(state.count);
+      const analysis = getAnalysisForCurrentState();
+      const randomKey = analysis.hardestStates[Math.floor(Math.random() * analysis.hardestStates.length)];
+      state.stack = decode(randomKey);
+      state.moves = 0;
+      renderAll();
+      postMoveUpdate();
+    }
+
+    function bindEvents() {
+      elements.countSelect.addEventListener("change", async (event) => {
+        state.count = Number(event.target.value);
+        await resetBoard();
+      });
+
+      elements.restartButton.addEventListener("click", resetBoard);
+      elements.solveButton.addEventListener("click", showOptimalSolution);
+      elements.hardestButton.addEventListener("click", loadHardestPuzzle);
+      elements.applyOrderButton.addEventListener("click", applyManualOrder);
+      elements.orderInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          applyManualOrder();
+        }
+      });
+
+      for (const card of elements.modeCards) {
+        card.addEventListener("click", async () => {
+          if (state.mode === card.dataset.mode) return;
+          state.mode = card.dataset.mode;
+          await resetBoard();
+        });
+      }
+    }
+
+    async function init() {
+      bindEvents();
+      await resetBoard();
+    }
+
+    init();
+  </script>
+</body>
+</html>
