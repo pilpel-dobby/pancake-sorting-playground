@@ -47,6 +47,12 @@
       gap: 18px;
     }
 
+    .workspace-nav {
+      display: none;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .hero,
     .panel {
       background: var(--panel);
@@ -131,6 +137,18 @@
     .mode-grid,
     .button-grid {
       grid-template-columns: 1fr;
+    }
+
+    .mobile-tab {
+      border: 1px solid var(--line);
+      background: rgba(255, 252, 245, 0.88);
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .mobile-tab.active {
+      background: var(--accent);
+      color: #fff9f2;
     }
 
     .mode-card {
@@ -353,7 +371,9 @@
       justify-content: center;
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
-      animation: slideUp 320ms ease both;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform;
     }
 
     .pancake:hover {
@@ -365,8 +385,7 @@
     }
 
     .pancake.active-flip {
-      filter: saturate(1.15);
-      transform: translateX(-8px);
+      filter: saturate(1.18) brightness(1.03);
     }
 
     .pancake-label {
@@ -391,6 +410,10 @@
       display: grid;
       gap: 16px;
       align-content: start;
+    }
+
+    .solution-section.hidden {
+      display: none;
     }
 
     .move-list {
@@ -423,14 +446,35 @@
       display: grid;
     }
 
-    .legend {
-      display: grid;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(88, 64, 34, 0.08);
+    .help-toggle {
+      width: 100%;
+      text-align: right;
     }
 
-    .legend div {
+    .help-panel {
+      display: none;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 247, 233, 0.82);
+      border: 1px solid rgba(88, 64, 34, 0.08);
+    }
+
+    .help-panel.visible {
+      display: grid;
+    }
+
+    .help-panel a {
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .help-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .help-list div {
       color: var(--muted);
       line-height: 1.45;
       font-size: 0.92rem;
@@ -452,29 +496,121 @@
       transition: width 0.12s linear;
     }
 
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     @media (max-width: 920px) {
+      body {
+        padding: 14px;
+      }
+
+      .page {
+        gap: 14px;
+      }
+
+      .hero,
+      .panel {
+        border-radius: 22px;
+      }
+
+      .hero {
+        padding: 22px 18px;
+      }
+
       .layout,
       .play-area {
         grid-template-columns: 1fr;
+      }
+
+      .workspace-nav {
+        display: grid;
       }
 
       .controls {
         position: static;
       }
 
+      body[data-mobile-view="board"] .controls {
+        display: none;
+      }
+
+      body[data-mobile-view="controls"] .board {
+        display: none;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .status-bar {
+        padding: 14px;
+      }
+
       .stack-zone {
-        min-height: 420px;
+        min-height: 360px;
+        padding: 16px 8px 10px;
+      }
+
+      .stack-card,
+      .side-card {
+        padding: 14px;
+        border-radius: 20px;
+      }
+
+      .stack {
+        width: min(100%, 320px);
+        gap: 8px;
+      }
+
+      .pancake {
+        height: 48px;
+      }
+
+      .stat {
+        padding: 12px;
+      }
+
+      .stat-value {
+        font-size: 1.28rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 10px;
+      }
+
+      .hero {
+        padding: 18px 16px;
+      }
+
+      .hero p,
+      .hint,
+      .mini-note,
+      .help-list div,
+      .mode-card span {
+        font-size: 0.9rem;
+      }
+
+      .panel {
+        padding: 14px;
+      }
+
+      .stack-zone {
+        min-height: 320px;
+      }
+
+      .stack {
+        width: min(100%, 280px);
+      }
+
+      .pancake {
+        height: 42px;
+      }
+
+      .pancake-label {
+        font-size: 0.92rem;
+      }
+
+      .tag {
+        padding: 4px 8px;
       }
     }
   </style>
@@ -485,9 +621,13 @@
       <div class="eyebrow">Pancake Sorting Playground</div>
       <h1>מעבדת הפנקייקים</h1>
       <p>
-        לוח ניסוי קטן לבעיית סידור הפנקייקים. אפשר לשחק כבן אדם שמנסה לפתור ערימה בכמה שפחות הפיכות,
-        ואפשר גם לבנות חידה ולמדוד כמה קשה היא למחשב שפועל בצורה מיטבית.
+        משחק קטן על בעיית סידור הפנקייקים: פותרים חידה אקראית או בונים אחת בעצמך.
       </p>
+    </section>
+
+    <section class="workspace-nav" aria-label="ניווט במובייל">
+      <button id="controls-tab" class="mobile-tab active" type="button">בקרה</button>
+      <button id="board-tab" class="mobile-tab" type="button">הלוח</button>
     </section>
 
     <section class="layout">
@@ -496,12 +636,12 @@
           <h2 class="section-title">מצב משחק</h2>
           <div class="mode-grid">
             <button class="mode-card active" data-mode="solve" type="button">
-              <strong>מצב פתרון</strong>
-              <span>המחשב מגריל ערימה, ואתה מנסה ליישר אותה במינימום מהלכים.</span>
+              <strong>מצב חידה</strong>
+              <span>המחשב מגריל ערימה, ואתה מנסה ליישר אותה בכמה שפחות הפיכות.</span>
             </button>
             <button class="mode-card" data-mode="build" type="button">
-              <strong>מצב בניית חידה</strong>
-              <span>אתה קובע את הסדר ובודק כמה מהלכים מחשב מיטבי יצטרך.</span>
+              <strong>עורך חידה</strong>
+              <span>אתה קובע את הסדר ובודק כמה מהלכים פתרון מיטבי ידרוש.</span>
             </button>
           </div>
         </div>
@@ -521,8 +661,11 @@
 
         <div class="button-grid">
           <button id="restart-button" class="primary" type="button">חידה אקראית חדשה</button>
-          <button id="solve-button" class="secondary" type="button">הראה פתרון מיטבי</button>
+          <button id="undo-button" class="ghost" type="button">בטל מהלך</button>
+          <button id="hint-button" class="ghost" type="button">רמז למהלך הבא</button>
+          <button id="solve-button" class="secondary" type="button">הצג פתרון</button>
           <button id="hardest-button" class="ghost" type="button">טען חידה קשה במיוחד</button>
+          <button id="help-button" class="ghost help-toggle" type="button">עזרה והוראות</button>
         </div>
 
         <div>
@@ -543,6 +686,14 @@
             <div class="stat">
               <div class="stat-label">חישוב</div>
               <div class="stat-value" id="state-count-value">-</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">שיא אישי</div>
+              <div class="stat-value" id="best-score-value">-</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">סטטוס יעד</div>
+              <div class="stat-value" id="target-value">-</div>
             </div>
           </div>
         </div>
@@ -569,10 +720,10 @@
           </div>
 
           <div class="side-card">
-            <div>
-              <h2 class="section-title">מסלול מיטבי</h2>
+            <div id="solution-section" class="solution-section">
+              <h2 class="section-title">פתרון מיטבי</h2>
               <div id="optimal-moves" class="move-list"></div>
-              <div class="hint">בפתרון מחשב, כל צ'יפ מייצג הפיכה של מספר הפנקייקים העליונים.</div>
+              <div class="hint" id="solution-hint">כל צ'יפ מייצג הפיכה של מספר הפנקייקים העליונים.</div>
             </div>
 
             <div class="editor-panel" id="editor-panel">
@@ -586,10 +737,17 @@
               <button id="apply-order-button" class="secondary" type="button">החל סדר ידני</button>
             </div>
 
-            <div class="legend">
-              <div><strong>מטרה מסודרת:</strong> 1 למעלה, הגדול ביותר למטה.</div>
-              <div><strong>כל קליק:</strong> הופך את כל הערימה מהקצה העליון עד הפנקייק שבחרת.</div>
-              <div><strong>במצב בנייה:</strong> אפשר לבנות ידנית ואז לבדוק אם הגעת למקרה קשה במיוחד.</div>
+            <div id="help-panel" class="help-panel">
+              <div class="help-list">
+                <div><strong>מטרת החידה:</strong> להגיע ל־1 למעלה ולגדול ביותר למטה.</div>
+                <div><strong>כל קליק על פנקייק:</strong> הופך את כל הערימה שמעליו כולל אותו.</div>
+                <div><strong>מצב חידה:</strong> משחקים בלי לראות את הפתרון מראש, ואם רוצים אפשר לחשוף אותו בלחיצה.</div>
+                <div><strong>עורך חידה:</strong> בונים סדר ידני או טוענים מקרה קשה ובודקים את הקושי שלו.</div>
+              </div>
+              <div class="hint">
+                לקריאה נוספת:
+                <a href="https://en.wikipedia.org/wiki/Pancake_sorting" target="_blank" rel="noreferrer">Pancake sorting בוויקיפדיה</a>
+              </div>
             </div>
           </div>
         </div>
@@ -601,12 +759,19 @@
     const elements = {
       countSelect: document.getElementById("count-select"),
       restartButton: document.getElementById("restart-button"),
+      undoButton: document.getElementById("undo-button"),
+      hintButton: document.getElementById("hint-button"),
       solveButton: document.getElementById("solve-button"),
       hardestButton: document.getElementById("hardest-button"),
+      helpButton: document.getElementById("help-button"),
       movesValue: document.getElementById("moves-value"),
       distanceValue: document.getElementById("distance-value"),
       maxDistanceValue: document.getElementById("max-distance-value"),
       stateCountValue: document.getElementById("state-count-value"),
+      bestScoreValue: document.getElementById("best-score-value"),
+      targetValue: document.getElementById("target-value"),
+      solutionSection: document.getElementById("solution-section"),
+      solutionHint: document.getElementById("solution-hint"),
       stack: document.getElementById("stack"),
       optimalMoves: document.getElementById("optimal-moves"),
       statusPill: document.getElementById("status-pill"),
@@ -614,8 +779,11 @@
       subheadline: document.getElementById("subheadline"),
       loadingFill: document.getElementById("loading-fill"),
       editorPanel: document.getElementById("editor-panel"),
+      helpPanel: document.getElementById("help-panel"),
       orderInput: document.getElementById("order-input"),
       applyOrderButton: document.getElementById("apply-order-button"),
+      controlsTab: document.getElementById("controls-tab"),
+      boardTab: document.getElementById("board-tab"),
       modeCards: [...document.querySelectorAll(".mode-card")]
     };
 
@@ -623,11 +791,48 @@
       mode: "solve",
       count: 5,
       stack: [],
+      startingStack: [],
       moves: 0,
       initialDistance: 0,
       solving: false,
+      animating: false,
+      solutionRevealed: false,
+      helpOpen: false,
+      history: [],
+      lastHintFlip: null,
+      mobileView: "controls",
       analysisCache: new Map(),
       analysisInFlight: new Map()
+    };
+
+    const storage = {
+      load() {
+        try {
+          return JSON.parse(localStorage.getItem("pancakeLabScores") || "{}");
+        } catch {
+          return {};
+        }
+      },
+      save(scores) {
+        localStorage.setItem("pancakeLabScores", JSON.stringify(scores));
+      },
+      getKey() {
+        return `${state.mode}:${state.count}`;
+      },
+      getBest() {
+        const scores = this.load();
+        return scores[this.getKey()];
+      },
+      setBest(score) {
+        const scores = this.load();
+        const key = this.getKey();
+        if (typeof scores[key] !== "number" || score < scores[key]) {
+          scores[key] = score;
+          this.save(scores);
+          return true;
+        }
+        return false;
+      }
     };
 
     function sortedStack(n) {
@@ -676,6 +881,24 @@
     function updateModeButtons() {
       for (const card of elements.modeCards) {
         card.classList.toggle("active", card.dataset.mode === state.mode);
+      }
+    }
+
+    function isMobileLayout() {
+      return window.matchMedia("(max-width: 920px)").matches;
+    }
+
+    function setMobileView(view) {
+      state.mobileView = view;
+      document.body.dataset.mobileView = view;
+      elements.controlsTab.classList.toggle("active", view === "controls");
+      elements.boardTab.classList.toggle("active", view === "board");
+    }
+
+    function focusBoard() {
+      setMobileView("board");
+      if (isMobileLayout()) {
+        document.querySelector(".board").scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
@@ -793,28 +1016,59 @@
     }
 
     function updateTexts() {
-      elements.headline.textContent = state.mode === "solve" ? "מסדרים את הערימה" : "בונים חידה למחשב";
+      elements.headline.textContent = state.mode === "solve" ? "פותרים את החידה" : "בונים חידה למחשב";
       elements.subheadline.textContent = state.mode === "solve"
         ? "לחץ על פנקייק כדי להפוך את כל הערימה שמעליו."
-        : "אפשר לשנות את הסדר ידנית, או ליצור אותו דרך הפיכות כמו בשלב פתרון.";
+        : "אפשר לשנות את הסדר ידנית, או ליצור אותו דרך הפיכות כמו במצב חידה.";
 
       elements.restartButton.textContent = state.mode === "solve" ? "חידה אקראית חדשה" : "חזור לערימה מסודרת";
+      elements.undoButton.style.display = "block";
+      elements.hintButton.style.display = state.mode === "solve" ? "block" : "none";
+      elements.solveButton.style.display = state.mode === "solve" ? "block" : "none";
+      elements.solveButton.textContent = state.solutionRevealed ? "נגן את הפתרון" : "הצג פתרון";
       elements.hardestButton.style.display = state.mode === "build" ? "block" : "none";
       elements.editorPanel.classList.toggle("visible", state.mode === "build");
+      elements.solutionSection.classList.toggle("hidden", state.mode !== "solve" || !state.solutionRevealed);
+      elements.helpPanel.classList.toggle("visible", state.helpOpen);
+      elements.helpButton.textContent = state.helpOpen ? "סגור עזרה" : "עזרה והוראות";
     }
 
     function updateStats() {
       const analysis = getAnalysisForCurrentState();
       const distance = getDistance(state.stack);
+      const best = storage.getBest();
       elements.movesValue.textContent = state.moves.toLocaleString("he-IL");
       elements.distanceValue.textContent = distance ?? "-";
       elements.maxDistanceValue.textContent = analysis ? analysis.maxDistance : "-";
+      elements.bestScoreValue.textContent = typeof best === "number" ? best.toLocaleString("he-IL") : "-";
+      if (state.mode === "solve") {
+        const delta = state.moves - state.initialDistance;
+        if (distance === 0) {
+          elements.targetValue.textContent = delta === 0 ? "מושלם" : `+${delta}`;
+        } else if (delta <= 0) {
+          elements.targetValue.textContent = "בקצב מיטבי";
+        } else {
+          elements.targetValue.textContent = `+${delta}`;
+        }
+      } else if (analysis && distance === analysis.maxDistance) {
+        elements.targetValue.textContent = "מקרה שיא";
+      } else {
+        elements.targetValue.textContent = distance ?? "-";
+      }
       if (analysis) {
         elements.stateCountValue.textContent = `${analysis.totalStates.toLocaleString("he-IL")} מצבים`;
       }
+      elements.undoButton.disabled = state.solving || state.animating || state.history.length === 0;
+      elements.hintButton.disabled = state.solving || state.animating || state.mode !== "solve";
+      elements.solveButton.disabled = state.solving || state.animating;
     }
 
     function renderOptimalPath() {
+      if (state.mode !== "solve" || !state.solutionRevealed) {
+        elements.optimalMoves.innerHTML = "";
+        return;
+      }
+
       const path = getOptimalPath(state.stack);
       elements.optimalMoves.innerHTML = "";
       if (path.length === 0) {
@@ -835,8 +1089,10 @@
 
     function renderStack(activeFlipSize = null) {
       elements.stack.innerHTML = "";
-      const maxWidth = 360;
-      const minWidth = 130;
+      const compact = window.innerWidth <= 560;
+      const medium = window.innerWidth <= 920;
+      const maxWidth = compact ? 250 : medium ? 300 : 360;
+      const minWidth = compact ? 92 : medium ? 108 : 130;
       const spread = maxWidth - minWidth;
 
       state.stack.forEach((value, index) => {
@@ -855,26 +1111,117 @@
 
         const label = document.createElement("span");
         label.className = "pancake-label";
-        label.innerHTML = `<span class="tag">#${value}</span><span>${index + 1} מלמעלה</span>`;
+        label.innerHTML = `<span class="tag">#${value}</span>`;
+        pancake.dataset.value = String(value);
         pancake.append(label);
         elements.stack.append(pancake);
       });
     }
 
-    async function animateFlip(flipSize) {
+    async function animateStackTransition(previousStack, nextStack, flipSize) {
+      const previousRects = new Map();
+      for (const pancake of elements.stack.children) {
+        previousRects.set(Number(pancake.dataset.value), pancake.getBoundingClientRect());
+      }
+
+      state.stack = nextStack;
       renderStack(flipSize);
-      await new Promise((resolve) => setTimeout(resolve, 170));
-      state.stack = flipStack(state.stack, flipSize);
+
+      const animations = [];
+      for (const pancake of elements.stack.children) {
+        const value = Number(pancake.dataset.value);
+        const previousRect = previousRects.get(value);
+        if (!previousRect) continue;
+
+        const nextRect = pancake.getBoundingClientRect();
+        const deltaX = previousRect.left - nextRect.left;
+        const deltaY = previousRect.top - nextRect.top;
+        const scaleX = previousRect.width / nextRect.width;
+        const previousIndex = previousStack.indexOf(value);
+        const nextIndex = nextStack.indexOf(value);
+        const isFlippedPancake = previousIndex < flipSize;
+        const lift = isFlippedPancake ? 18 + Math.abs(deltaY) * 0.08 : 8;
+        const tilt = isFlippedPancake ? (previousIndex < nextIndex ? -14 : 14) : 0;
+        const animation = pancake.animate(
+          [
+            {
+              transform: `translate(${deltaX}px, ${deltaY}px) scaleX(${scaleX}) rotateX(0deg) rotateZ(0deg)`
+            },
+            {
+              offset: 0.45,
+              transform: `translate(${deltaX * 0.45}px, ${deltaY * 0.45 - lift}px) scaleX(${1 + (scaleX - 1) * 0.35}) rotateX(${isFlippedPancake ? 76 : 0}deg) rotateZ(${tilt}deg)`
+            },
+            {
+              offset: 0.7,
+              transform: `translate(${deltaX * 0.18}px, ${deltaY * 0.18 - lift * 0.45}px) scaleX(${1 + (scaleX - 1) * 0.12}) rotateX(${isFlippedPancake ? -28 : 0}deg) rotateZ(${tilt * -0.35}deg)`
+            },
+            {
+              transform: "translate(0, 0) scaleX(1) rotateX(0deg) rotateZ(0deg)"
+            }
+          ],
+          {
+            duration: 520,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "both"
+          }
+        );
+        animations.push(animation.finished.catch(() => {}));
+      }
+
+      await Promise.all(animations);
+    }
+
+    async function animateFlip(flipSize) {
+      state.lastHintFlip = null;
+      state.animating = true;
+      const previousStack = [...state.stack];
+      const nextStack = flipStack(state.stack, flipSize);
+      await animateStackTransition(previousStack, nextStack, flipSize);
+      state.animating = false;
       renderAll();
-      await new Promise((resolve) => setTimeout(resolve, 90));
     }
 
     async function performPlayerFlip(flipSize) {
-      if (state.solving) return;
+      if (state.solving || state.animating) return;
+      state.history.push([...state.stack]);
       state.moves += 1;
       await animateFlip(flipSize);
       syncEditorInput();
       postMoveUpdate();
+    }
+
+    function maybeStoreBestScore() {
+      if (state.mode !== "solve" || !isSorted(state.stack)) return;
+      const isNewBest = storage.setBest(state.moves);
+      if (isNewBest) {
+        setStatus(`שיא אישי חדש: ${state.moves} מהלכים`, "ok");
+      }
+    }
+
+    function undoMove() {
+      if (state.solving || state.animating || state.history.length === 0) return;
+      state.stack = state.history.pop();
+      state.moves = Math.max(0, state.moves - 1);
+      state.lastHintFlip = null;
+      renderAll();
+      postMoveUpdate();
+    }
+
+    function showHint() {
+      if (state.solving || state.animating || state.mode !== "solve") return;
+      const [nextMove] = getOptimalPath(state.stack);
+      if (!nextMove) {
+        setStatus("אין צורך ברמז, הערימה מסודרת", "ok");
+        return;
+      }
+      state.lastHintFlip = nextMove;
+      renderStack(nextMove);
+      setStatus(`רמז: נסה להפוך ${nextMove} פנקייקים`, "ok");
+    }
+
+    function toggleHelp() {
+      state.helpOpen = !state.helpOpen;
+      updateTexts();
     }
 
     function postMoveUpdate() {
@@ -884,6 +1231,7 @@
       const distance = getDistance(state.stack);
       if (state.mode === "solve" && isSorted(state.stack)) {
         const perfect = state.moves === state.initialDistance;
+        maybeStoreBestScore();
         if (perfect) {
           setStatus("פתרון מושלם", "ok");
         } else {
@@ -901,7 +1249,11 @@
           setStatus(`למחשב יידרשו ${distance} מהלכים מיטביים`, "warn");
         }
       } else {
-        setStatus(distance === 0 ? "מסודר" : `נשארו לפחות ${distance} מהלכים מיטביים`, "ok");
+        if (state.solutionRevealed) {
+          setStatus(distance === 0 ? "מסודר" : `נשארו לפחות ${distance} מהלכים מיטביים`, "ok");
+        } else {
+          setStatus(distance === 0 ? "מסודר" : "החידה מוכנה", "ok");
+        }
       }
     }
 
@@ -916,15 +1268,20 @@
 
     async function resetBoard() {
       state.moves = 0;
+      state.history = [];
+      state.lastHintFlip = null;
+      state.solutionRevealed = false;
       await ensureAnalysis(state.count);
       const analysis = getAnalysisForCurrentState();
 
       if (state.mode === "solve") {
         state.stack = randomStack(state.count);
+        state.startingStack = [...state.stack];
         state.initialDistance = getDistance(state.stack);
         setStatus("חידה חדשה מוכנה", "ok");
       } else {
         state.stack = sortedStack(state.count);
+        state.startingStack = [...state.stack];
         state.initialDistance = 0;
         setStatus(`הקושי המקסימלי ל-${state.count} הוא ${analysis.maxDistance}`, "ok");
       }
@@ -932,10 +1289,19 @@
       elements.loadingFill.style.width = "100%";
       renderAll();
       postMoveUpdate();
+      focusBoard();
     }
 
     async function showOptimalSolution() {
       if (state.solving) return;
+      if (!state.solutionRevealed) {
+        state.solutionRevealed = true;
+        renderAll();
+        setStatus("הפתרון המיטבי נחשף", "warn");
+        focusBoard();
+        return;
+      }
+
       const path = getOptimalPath(state.stack);
       if (!path.length) {
         setStatus("הערימה כבר מסודרת", "ok");
@@ -943,6 +1309,7 @@
       }
 
       state.solving = true;
+      state.history = [];
       elements.solveButton.disabled = true;
       setStatus("המחשב פותר...", "warn");
 
@@ -982,8 +1349,12 @@
 
       state.stack = values;
       state.moves = 0;
+      state.history = [];
+      state.startingStack = [...state.stack];
+      state.solutionRevealed = false;
       renderAll();
       postMoveUpdate();
+      focusBoard();
     }
 
     async function loadHardestPuzzle() {
@@ -993,8 +1364,12 @@
       const randomKey = analysis.hardestStates[Math.floor(Math.random() * analysis.hardestStates.length)];
       state.stack = decode(randomKey);
       state.moves = 0;
+      state.history = [];
+      state.startingStack = [...state.stack];
+      state.solutionRevealed = false;
       renderAll();
       postMoveUpdate();
+      focusBoard();
     }
 
     function bindEvents() {
@@ -1004,9 +1379,14 @@
       });
 
       elements.restartButton.addEventListener("click", resetBoard);
+      elements.undoButton.addEventListener("click", undoMove);
+      elements.hintButton.addEventListener("click", showHint);
       elements.solveButton.addEventListener("click", showOptimalSolution);
       elements.hardestButton.addEventListener("click", loadHardestPuzzle);
+      elements.helpButton.addEventListener("click", toggleHelp);
       elements.applyOrderButton.addEventListener("click", applyManualOrder);
+      elements.controlsTab.addEventListener("click", () => setMobileView("controls"));
+      elements.boardTab.addEventListener("click", () => focusBoard());
       elements.orderInput.addEventListener("keydown", (event) => {
         if (event.key === "Enter") {
           event.preventDefault();
@@ -1018,12 +1398,22 @@
         card.addEventListener("click", async () => {
           if (state.mode === card.dataset.mode) return;
           state.mode = card.dataset.mode;
+          state.solutionRevealed = false;
           await resetBoard();
+          setMobileView(state.mode === "build" ? "controls" : "board");
         });
       }
+
+      window.addEventListener("resize", () => {
+        renderStack(state.lastHintFlip);
+        if (!isMobileLayout()) {
+          setMobileView("board");
+        }
+      });
     }
 
     async function init() {
+      setMobileView(isMobileLayout() ? "controls" : "board");
       bindEvents();
       await resetBoard();
     }
