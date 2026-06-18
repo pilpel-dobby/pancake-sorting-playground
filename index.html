@@ -47,12 +47,6 @@
       gap: 18px;
     }
 
-    .workspace-nav {
-      display: none;
-      gap: 10px;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .hero,
     .panel {
       background: var(--panel);
@@ -121,6 +115,17 @@
       top: 18px;
     }
 
+    .controls-header,
+    .controls-scrim {
+      display: none;
+    }
+
+    .controls-header {
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     .section-title {
       margin: 0 0 10px;
       font-size: 1.02rem;
@@ -137,18 +142,6 @@
     .mode-grid,
     .button-grid {
       grid-template-columns: 1fr;
-    }
-
-    .mobile-tab {
-      border: 1px solid var(--line);
-      background: rgba(255, 252, 245, 0.88);
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    .mobile-tab.active {
-      background: var(--accent);
-      color: #fff9f2;
     }
 
     .mode-card {
@@ -282,6 +275,18 @@
       flex-wrap: wrap;
     }
 
+    .status-copy {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .status-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -305,12 +310,11 @@
 
     .play-area {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-      gap: 18px;
+      gap: 14px;
     }
 
     .stack-card,
-    .side-card {
+    .aux-panel {
       background: rgba(255, 253, 249, 0.74);
       border-radius: 24px;
       border: 1px solid rgba(88, 64, 34, 0.1);
@@ -329,6 +333,14 @@
         repeating-linear-gradient(180deg, transparent 0 36px, rgba(133, 96, 40, 0.04) 36px 37px);
       position: relative;
       overflow: hidden;
+    }
+
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
     }
 
     .stack-zone::after {
@@ -412,6 +424,15 @@
       align-content: start;
     }
 
+    .aux-panel {
+      display: none;
+      gap: 14px;
+    }
+
+    .aux-panel.visible {
+      display: grid;
+    }
+
     .solution-section.hidden {
       display: none;
     }
@@ -431,6 +452,127 @@
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.9rem;
       font-weight: 700;
+    }
+
+    .solution-actions,
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-actions {
+      margin-top: 2px;
+    }
+
+    .icon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-inline: 12px;
+      min-height: 46px;
+      font-weight: 800;
+    }
+
+    .icon-button .icon {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .icon-button .text {
+      white-space: nowrap;
+    }
+
+    .settings-button {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 46px;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 252, 245, 0.92);
+      border: 1px solid rgba(88, 64, 34, 0.1);
+      color: var(--ink);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .victory-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(72, 100, 69, 0.14), rgba(216, 103, 43, 0.12));
+      border: 1px solid rgba(72, 100, 69, 0.16);
+    }
+
+    .victory-banner.visible {
+      display: flex;
+    }
+
+    .victory-banner strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .editor-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .editor-item {
+      min-width: 52px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(88, 64, 34, 0.12);
+      background: rgba(255, 252, 245, 0.96);
+      color: var(--ink);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      cursor: grab;
+    }
+
+    .editor-item.dragging {
+      opacity: 0.45;
+      transform: scale(0.96);
+    }
+
+    .editor-item.drop-target {
+      border-color: rgba(216, 103, 43, 0.45);
+      background: rgba(255, 246, 234, 0.95);
+    }
+
+    .availability-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -18px;
+      width: 10px;
+      height: 16px;
+      border-radius: 4px;
+      opacity: 0.92;
+      animation: confetti-fall 1100ms cubic-bezier(0.2, 0.85, 0.28, 1) forwards;
+      transform-origin: center;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9);
+      }
+      100% {
+        transform: translate3d(var(--drift, 0px), 300px, 0) rotate(var(--spin, 180deg)) scale(1);
+        opacity: 0;
+      }
     }
 
     .editor-panel {
@@ -519,20 +661,39 @@
         grid-template-columns: 1fr;
       }
 
-      .workspace-nav {
+      .controls {
+        display: none;
+        position: fixed;
+        inset: 12px 12px auto 12px;
+        top: 12px;
+        max-height: calc(100vh - 24px);
+        overflow: auto;
+        z-index: 30;
+        box-shadow: 0 28px 80px rgba(75, 48, 19, 0.26);
+      }
+
+      body[data-settings-open="true"] .controls {
         display: grid;
       }
 
-      .controls {
-        position: static;
+      .controls-header {
+        display: flex;
       }
 
-      body[data-mobile-view="board"] .controls {
-        display: none;
+      .settings-button {
+        display: inline-flex;
       }
 
-      body[data-mobile-view="controls"] .board {
-        display: none;
+      body[data-settings-open="true"] .controls-scrim {
+        display: block;
+      }
+
+      .controls-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 24;
+        background: rgba(45, 36, 25, 0.26);
+        backdrop-filter: blur(4px);
       }
 
       .panel {
@@ -549,7 +710,7 @@
       }
 
       .stack-card,
-      .side-card {
+      .aux-panel {
         padding: 14px;
         border-radius: 20px;
       }
@@ -612,6 +773,20 @@
       .tag {
         padding: 4px 8px;
       }
+
+      .quick-actions {
+        gap: 8px;
+      }
+
+      .icon-button {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 0;
+        padding-inline: 10px;
+      }
+
+      .icon-button .text {
+        font-size: 0.88rem;
+      }
     }
   </style>
 </head>
@@ -620,18 +795,14 @@
     <section class="hero">
       <div class="eyebrow">Pancake Sorting Playground</div>
       <h1>מעבדת הפנקייקים</h1>
-      <p>
-        משחק קטן על בעיית סידור הפנקייקים: פותרים חידה אקראית או בונים אחת בעצמך.
-      </p>
-    </section>
-
-    <section class="workspace-nav" aria-label="ניווט במובייל">
-      <button id="controls-tab" class="mobile-tab active" type="button">בקרה</button>
-      <button id="board-tab" class="mobile-tab" type="button">הלוח</button>
     </section>
 
     <section class="layout">
       <aside class="panel controls">
+        <div class="controls-header">
+          <strong>הגדרות המשחק</strong>
+          <button id="close-settings-button" class="ghost icon-button" type="button"><span class="icon">×</span><span class="text">סגור</span></button>
+        </div>
         <div>
           <h2 class="section-title">מצב משחק</h2>
           <div class="mode-grid">
@@ -655,17 +826,35 @@
             <option value="6">6</option>
             <option value="7">7</option>
             <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
           </select>
-          <div class="hint">עד 8 כדי לאפשר חישוב מיטבי מלא בתוך הדפדפן.</div>
+          <div class="hint" id="analysis-note">עד 8 כדי לאפשר חישוב מיטבי מלא בתוך הדפדפן.</div>
         </div>
 
         <div class="button-grid">
-          <button id="restart-button" class="primary" type="button">חידה אקראית חדשה</button>
-          <button id="undo-button" class="ghost" type="button">בטל מהלך</button>
-          <button id="hint-button" class="ghost" type="button">רמז למהלך הבא</button>
-          <button id="solve-button" class="secondary" type="button">הצג פתרון</button>
-          <button id="hardest-button" class="ghost" type="button">טען חידה קשה במיוחד</button>
+          <button id="restart-button" class="primary icon-button" type="button"><span class="icon">+</span><span class="text">חידה נוספת</span></button>
+          <button id="undo-button" class="ghost icon-button" type="button"><span class="icon">↺</span><span class="text">בטל</span></button>
+          <button id="hint-button" class="ghost icon-button" type="button"><span class="icon">💡</span><span class="text">רמז</span></button>
+          <button id="solve-button" class="secondary icon-button" type="button"><span class="icon">≡</span><span class="text">הצג פתרון</span></button>
+          <button id="play-solution-button" class="secondary icon-button" type="button"><span class="icon">▶</span><span class="text">נגן פתרון</span></button>
+          <button id="hardest-button" class="ghost icon-button" type="button"><span class="icon">★</span><span class="text">חידה קשה</span></button>
           <button id="help-button" class="ghost help-toggle" type="button">עזרה והוראות</button>
+        </div>
+
+        <div id="help-panel" class="help-panel">
+          <div class="help-list">
+            <div><strong>מטרת החידה:</strong> להגיע ל־1 למעלה ולגדול ביותר למטה.</div>
+            <div><strong>כל קליק על פנקייק:</strong> הופך את כל הערימה שמעליו כולל אותו.</div>
+            <div><strong>מצב חידה:</strong> משחקים בלי לראות את הפתרון מראש, ואם רוצים אפשר לחשוף אותו בלחיצה.</div>
+            <div><strong>עורך חידה:</strong> בונים סדר ידני או טוענים מקרה קשה ובודקים את הקושי שלו.</div>
+          </div>
+          <div class="hint">
+            לקריאה נוספת:
+            <a href="https://en.wikipedia.org/wiki/Pancake_sorting" target="_blank" rel="noreferrer">Pancake sorting בוויקיפדיה</a>
+          </div>
         </div>
 
         <div>
@@ -701,29 +890,52 @@
 
       <section class="panel board">
         <div class="status-bar">
-          <div>
+          <div class="status-copy">
             <strong id="headline">מסדרים את הערימה</strong>
             <div class="mini-note" id="subheadline">לחץ על פנקייק כדי להפוך את כל הערימה שמעליו.</div>
           </div>
-          <div class="status-pill" id="status-pill" data-tone="ok">מוכן</div>
+          <div class="status-actions">
+            <button id="settings-button" class="settings-button" type="button" aria-label="פתח הגדרות">⚙</button>
+            <div class="status-pill" id="status-pill" data-tone="ok">מוכן</div>
+          </div>
         </div>
 
         <div class="loading-bar" aria-hidden="true">
           <div id="loading-fill" class="loading-fill"></div>
         </div>
 
+        <div class="quick-actions" aria-label="פעולות מהירות">
+          <button class="ghost icon-button" type="button" data-action="restart"><span class="icon">+</span><span class="text">חדשה</span></button>
+          <button class="ghost icon-button" type="button" data-action="undo"><span class="icon">↺</span><span class="text">בטל</span></button>
+          <button class="ghost icon-button" type="button" data-action="hint"><span class="icon">💡</span><span class="text">רמז</span></button>
+          <button class="ghost icon-button" type="button" data-action="reveal-solution"><span class="icon">≡</span><span class="text">פתרון</span></button>
+          <button class="ghost icon-button" type="button" data-action="play-solution"><span class="icon">▶</span><span class="text">נגן</span></button>
+        </div>
+
+        <div id="victory-banner" class="victory-banner">
+          <div>
+            <strong id="victory-title">החידה נפתרה</strong>
+            <div class="mini-note" id="victory-text">רוצה עוד אחת?</div>
+          </div>
+          <button id="victory-restart-button" class="primary icon-button" type="button"><span class="icon">+</span><span class="text">שחק שוב</span></button>
+        </div>
+
         <div class="play-area">
           <div class="stack-card">
             <div class="stack-zone">
+              <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
               <div id="stack" class="stack"></div>
             </div>
           </div>
 
-          <div class="side-card">
+          <div id="aux-panel" class="aux-panel">
             <div id="solution-section" class="solution-section">
               <h2 class="section-title">פתרון מיטבי</h2>
               <div id="optimal-moves" class="move-list"></div>
               <div class="hint" id="solution-hint">כל צ'יפ מייצג הפיכה של מספר הפנקייקים העליונים.</div>
+              <div class="solution-actions">
+                <button id="inline-play-solution-button" class="secondary icon-button" type="button"><span class="icon">▶</span><span class="text">נגן את הפתרון</span></button>
+              </div>
             </div>
 
             <div class="editor-panel" id="editor-panel">
@@ -731,22 +943,14 @@
                 <h2 class="section-title">עריכה ידנית</h2>
                 <div class="hint">כתוב סדר מלמעלה למטה, למשל: <code>3,1,4,2,5</code></div>
               </div>
+              <div class="availability-note">אפשר גם לגרור את הפנקייקים הקטנים כאן כדי לסדר מחדש, בלי לוותר על שדה הטקסט.</div>
+              <div id="editor-list" class="editor-list"></div>
               <div class="field">
                 <input id="order-input" type="text" inputmode="numeric" autocomplete="off">
               </div>
-              <button id="apply-order-button" class="secondary" type="button">החל סדר ידני</button>
-            </div>
-
-            <div id="help-panel" class="help-panel">
-              <div class="help-list">
-                <div><strong>מטרת החידה:</strong> להגיע ל־1 למעלה ולגדול ביותר למטה.</div>
-                <div><strong>כל קליק על פנקייק:</strong> הופך את כל הערימה שמעליו כולל אותו.</div>
-                <div><strong>מצב חידה:</strong> משחקים בלי לראות את הפתרון מראש, ואם רוצים אפשר לחשוף אותו בלחיצה.</div>
-                <div><strong>עורך חידה:</strong> בונים סדר ידני או טוענים מקרה קשה ובודקים את הקושי שלו.</div>
-              </div>
-              <div class="hint">
-                לקריאה נוספת:
-                <a href="https://en.wikipedia.org/wiki/Pancake_sorting" target="_blank" rel="noreferrer">Pancake sorting בוויקיפדיה</a>
+              <div class="solution-actions">
+                <button id="apply-order-button" class="secondary" type="button">החל סדר ידני</button>
+                <button id="play-this-puzzle-button" class="primary icon-button" type="button"><span class="icon">→</span><span class="text">שחק את החידה הזאת</span></button>
               </div>
             </div>
           </div>
@@ -754,6 +958,7 @@
       </section>
     </section>
   </main>
+  <div id="controls-scrim" class="controls-scrim" aria-hidden="true"></div>
 
   <script>
     const elements = {
@@ -762,8 +967,11 @@
       undoButton: document.getElementById("undo-button"),
       hintButton: document.getElementById("hint-button"),
       solveButton: document.getElementById("solve-button"),
+      playSolutionButton: document.getElementById("play-solution-button"),
+      inlinePlaySolutionButton: document.getElementById("inline-play-solution-button"),
       hardestButton: document.getElementById("hardest-button"),
       helpButton: document.getElementById("help-button"),
+      analysisNote: document.getElementById("analysis-note"),
       movesValue: document.getElementById("moves-value"),
       distanceValue: document.getElementById("distance-value"),
       maxDistanceValue: document.getElementById("max-distance-value"),
@@ -779,12 +987,22 @@
       subheadline: document.getElementById("subheadline"),
       loadingFill: document.getElementById("loading-fill"),
       editorPanel: document.getElementById("editor-panel"),
+      editorList: document.getElementById("editor-list"),
       helpPanel: document.getElementById("help-panel"),
+      auxPanel: document.getElementById("aux-panel"),
+      confettiLayer: document.getElementById("confetti-layer"),
       orderInput: document.getElementById("order-input"),
       applyOrderButton: document.getElementById("apply-order-button"),
-      controlsTab: document.getElementById("controls-tab"),
-      boardTab: document.getElementById("board-tab"),
-      modeCards: [...document.querySelectorAll(".mode-card")]
+      playThisPuzzleButton: document.getElementById("play-this-puzzle-button"),
+      victoryBanner: document.getElementById("victory-banner"),
+      victoryTitle: document.getElementById("victory-title"),
+      victoryText: document.getElementById("victory-text"),
+      victoryRestartButton: document.getElementById("victory-restart-button"),
+      settingsButton: document.getElementById("settings-button"),
+      closeSettingsButton: document.getElementById("close-settings-button"),
+      controlsScrim: document.getElementById("controls-scrim"),
+      modeCards: [...document.querySelectorAll(".mode-card")],
+      quickActionButtons: [...document.querySelectorAll("[data-action]")]
     };
 
     const state = {
@@ -797,10 +1015,12 @@
       solving: false,
       animating: false,
       solutionRevealed: false,
+      celebrated: false,
       helpOpen: false,
       history: [],
       lastHintFlip: null,
-      mobileView: "controls",
+      editorDragIndex: null,
+      settingsOpen: false,
       analysisCache: new Map(),
       analysisInFlight: new Map()
     };
@@ -851,6 +1071,10 @@
       return stack.every((value, index) => value === index + 1);
     }
 
+    function supportsExactAnalysis() {
+      return state.count <= 8;
+    }
+
     function flipStack(stack, count) {
       return [...stack.slice(0, count).reverse(), ...stack.slice(count)];
     }
@@ -888,15 +1112,13 @@
       return window.matchMedia("(max-width: 920px)").matches;
     }
 
-    function setMobileView(view) {
-      state.mobileView = view;
-      document.body.dataset.mobileView = view;
-      elements.controlsTab.classList.toggle("active", view === "controls");
-      elements.boardTab.classList.toggle("active", view === "board");
+    function setSettingsOpen(open) {
+      state.settingsOpen = open && isMobileLayout();
+      document.body.dataset.settingsOpen = state.settingsOpen ? "true" : "false";
     }
 
     function focusBoard() {
-      setMobileView("board");
+      setSettingsOpen(false);
       if (isMobileLayout()) {
         document.querySelector(".board").scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -917,6 +1139,12 @@
       state.analysisInFlight.delete(n);
       state.analysisCache.set(n, result);
       return result;
+    }
+
+    function updateAnalysisNote() {
+      elements.analysisNote.textContent = supportsExactAnalysis()
+        ? "עד 8 כדי לאפשר חישוב מיטבי מלא בתוך הדפדפן."
+        : "מעל 8 המשחק נשאר שחיק, אבל רמזים, פתרון וקושי מיטבי אינם זמינים.";
     }
 
     async function buildAnalysis(n) {
@@ -1021,16 +1249,21 @@
         ? "לחץ על פנקייק כדי להפוך את כל הערימה שמעליו."
         : "אפשר לשנות את הסדר ידנית, או ליצור אותו דרך הפיכות כמו במצב חידה.";
 
-      elements.restartButton.textContent = state.mode === "solve" ? "חידה אקראית חדשה" : "חזור לערימה מסודרת";
+      elements.restartButton.querySelector(".text").textContent = state.mode === "solve" ? "חידה נוספת" : "אפס סדר";
       elements.undoButton.style.display = "block";
       elements.hintButton.style.display = state.mode === "solve" ? "block" : "none";
       elements.solveButton.style.display = state.mode === "solve" ? "block" : "none";
-      elements.solveButton.textContent = state.solutionRevealed ? "נגן את הפתרון" : "הצג פתרון";
+      elements.playSolutionButton.style.display = state.mode === "solve" ? "block" : "none";
       elements.hardestButton.style.display = state.mode === "build" ? "block" : "none";
       elements.editorPanel.classList.toggle("visible", state.mode === "build");
-      elements.solutionSection.classList.toggle("hidden", state.mode !== "solve" || !state.solutionRevealed);
+      elements.solutionSection.classList.toggle("hidden", state.mode !== "solve" || !state.solutionRevealed || !supportsExactAnalysis());
+      elements.auxPanel.classList.toggle(
+        "visible",
+        (state.mode === "build") || (state.mode === "solve" && state.solutionRevealed && supportsExactAnalysis())
+      );
       elements.helpPanel.classList.toggle("visible", state.helpOpen);
       elements.helpButton.textContent = state.helpOpen ? "סגור עזרה" : "עזרה והוראות";
+      updateAnalysisNote();
     }
 
     function updateStats() {
@@ -1038,10 +1271,10 @@
       const distance = getDistance(state.stack);
       const best = storage.getBest();
       elements.movesValue.textContent = state.moves.toLocaleString("he-IL");
-      elements.distanceValue.textContent = distance ?? "-";
-      elements.maxDistanceValue.textContent = analysis ? analysis.maxDistance : "-";
+      elements.distanceValue.textContent = supportsExactAnalysis() ? (distance ?? "-") : "לא זמין";
+      elements.maxDistanceValue.textContent = supportsExactAnalysis() && analysis ? analysis.maxDistance : "לא זמין";
       elements.bestScoreValue.textContent = typeof best === "number" ? best.toLocaleString("he-IL") : "-";
-      if (state.mode === "solve") {
+      if (state.mode === "solve" && supportsExactAnalysis()) {
         const delta = state.moves - state.initialDistance;
         if (distance === 0) {
           elements.targetValue.textContent = delta === 0 ? "מושלם" : `+${delta}`;
@@ -1050,22 +1283,48 @@
         } else {
           elements.targetValue.textContent = `+${delta}`;
         }
-      } else if (analysis && distance === analysis.maxDistance) {
+      } else if (state.mode === "solve") {
+        elements.targetValue.textContent = isSorted(state.stack) ? "נפתר" : "חופשי";
+      } else if (supportsExactAnalysis() && analysis && distance === analysis.maxDistance) {
         elements.targetValue.textContent = "מקרה שיא";
       } else {
-        elements.targetValue.textContent = distance ?? "-";
+        elements.targetValue.textContent = supportsExactAnalysis() ? (distance ?? "-") : "לא זמין";
       }
       if (analysis) {
         elements.stateCountValue.textContent = `${analysis.totalStates.toLocaleString("he-IL")} מצבים`;
+      } else {
+        elements.stateCountValue.textContent = supportsExactAnalysis() ? "-" : "ללא חישוב";
       }
       elements.undoButton.disabled = state.solving || state.animating || state.history.length === 0;
-      elements.hintButton.disabled = state.solving || state.animating || state.mode !== "solve";
-      elements.solveButton.disabled = state.solving || state.animating;
+      elements.hintButton.disabled = state.solving || state.animating || state.mode !== "solve" || !supportsExactAnalysis();
+      elements.solveButton.disabled = state.solving || state.animating || state.mode !== "solve" || !supportsExactAnalysis();
+      const canPlaySolution = state.mode === "solve" && supportsExactAnalysis() && state.solutionRevealed && getOptimalPath(state.stack).length > 0;
+      elements.playSolutionButton.disabled = state.solving || state.animating || !canPlaySolution;
+      elements.inlinePlaySolutionButton.disabled = state.solving || state.animating || !canPlaySolution;
+      elements.inlinePlaySolutionButton.style.display = canPlaySolution ? "inline-flex" : "none";
+      elements.hardestButton.disabled = state.solving || state.animating || !supportsExactAnalysis();
+      elements.quickActionButtons.forEach((button) => {
+        const action = button.dataset.action;
+        if (action === "restart") button.disabled = state.solving || state.animating;
+        if (action === "undo") button.disabled = elements.undoButton.disabled;
+        if (action === "hint") button.disabled = elements.hintButton.disabled;
+        if (action === "reveal-solution") button.disabled = elements.solveButton.disabled;
+        if (action === "play-solution") button.disabled = !canPlaySolution || state.solving || state.animating;
+      });
     }
 
     function renderOptimalPath() {
       if (state.mode !== "solve" || !state.solutionRevealed) {
         elements.optimalMoves.innerHTML = "";
+        return;
+      }
+
+      if (!supportsExactAnalysis()) {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        chip.textContent = "מעל 8 אין פתרון מיטבי זמין";
+        elements.optimalMoves.innerHTML = "";
+        elements.optimalMoves.append(chip);
         return;
       }
 
@@ -1116,6 +1375,86 @@
         pancake.append(label);
         elements.stack.append(pancake);
       });
+    }
+
+    function renderEditorList() {
+      elements.editorList.innerHTML = "";
+      if (state.mode !== "build") return;
+
+      state.stack.forEach((value, index) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "editor-item";
+        item.draggable = true;
+        item.textContent = String(value);
+
+        item.addEventListener("dragstart", () => {
+          state.editorDragIndex = index;
+          item.classList.add("dragging");
+        });
+
+        item.addEventListener("dragend", () => {
+          state.editorDragIndex = null;
+          item.classList.remove("dragging");
+          renderEditorList();
+        });
+
+        item.addEventListener("dragover", (event) => {
+          event.preventDefault();
+          item.classList.add("drop-target");
+        });
+
+        item.addEventListener("dragleave", () => {
+          item.classList.remove("drop-target");
+        });
+
+        item.addEventListener("drop", (event) => {
+          event.preventDefault();
+          item.classList.remove("drop-target");
+          if (state.editorDragIndex === null || state.editorDragIndex === index) return;
+          const next = [...state.stack];
+          const [moved] = next.splice(state.editorDragIndex, 1);
+          next.splice(index, 0, moved);
+          state.stack = next;
+          state.moves = 0;
+          state.history = [];
+          state.startingStack = [...state.stack];
+          state.solutionRevealed = false;
+          renderAll();
+          postMoveUpdate();
+        });
+
+        elements.editorList.append(item);
+      });
+    }
+
+    function updateVictoryBanner() {
+      const solved = state.mode === "solve" && isSorted(state.stack);
+      elements.victoryBanner.classList.toggle("visible", solved);
+      if (!solved) return;
+      const perfect = supportsExactAnalysis() && state.moves === state.initialDistance;
+      elements.victoryTitle.textContent = perfect ? "פתרת מושלם" : "החידה נפתרה";
+      elements.victoryText.textContent = supportsExactAnalysis()
+        ? `המיטבי לחידה הזאת היה ${state.initialDistance} מהלכים, ואתה סיימת ב-${state.moves}.`
+        : `סיימת את הערימה ב-${state.moves} מהלכים.`;
+    }
+
+    function launchConfetti() {
+      elements.confettiLayer.innerHTML = "";
+      const colors = ["#d8672b", "#efab4e", "#486445", "#8f3958", "#f7d47c"];
+      for (let i = 0; i < 18; i += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${8 + Math.random() * 84}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 140)}px`);
+        piece.style.setProperty("--spin", `${Math.round((Math.random() - 0.5) * 420)}deg`);
+        piece.style.animationDelay = `${Math.random() * 120}ms`;
+        elements.confettiLayer.append(piece);
+      }
+      window.setTimeout(() => {
+        elements.confettiLayer.innerHTML = "";
+      }, 1400);
     }
 
     async function animateStackTransition(previousStack, nextStack, flipSize) {
@@ -1208,7 +1547,7 @@
     }
 
     function showHint() {
-      if (state.solving || state.animating || state.mode !== "solve") return;
+      if (state.solving || state.animating || state.mode !== "solve" || !supportsExactAnalysis()) return;
       const [nextMove] = getOptimalPath(state.stack);
       if (!nextMove) {
         setStatus("אין צורך ברמז, הערימה מסודרת", "ok");
@@ -1227,29 +1566,40 @@
     function postMoveUpdate() {
       updateStats();
       renderOptimalPath();
+      updateVictoryBanner();
 
       const distance = getDistance(state.stack);
       if (state.mode === "solve" && isSorted(state.stack)) {
-        const perfect = state.moves === state.initialDistance;
+        const perfect = supportsExactAnalysis() && state.moves === state.initialDistance;
         maybeStoreBestScore();
+        if (!state.celebrated) {
+          state.celebrated = true;
+          launchConfetti();
+        }
         if (perfect) {
           setStatus("פתרון מושלם", "ok");
         } else {
           setStatus(`סיימת ב-${state.moves} מהלכים`, "ok");
         }
-        elements.subheadline.textContent = `הפתרון המיטבי לחידה המקורית היה ${state.initialDistance} מהלכים.`;
+        elements.subheadline.textContent = supportsExactAnalysis()
+          ? `הפתרון המיטבי לחידה המקורית היה ${state.initialDistance} מהלכים.`
+          : "החידה הושלמה. אפשר לקחת עוד אחת.";
         return;
       }
 
       if (state.mode === "build") {
         const analysis = getAnalysisForCurrentState();
-        if (distance === analysis.maxDistance) {
+        if (!supportsExactAnalysis()) {
+          setStatus("מעל 8 אין מדד קושי מיטבי, אבל אפשר לבנות ולשחק", "warn");
+        } else if (distance === analysis.maxDistance) {
           setStatus("זו חידה קשה במיוחד", "ok");
         } else {
           setStatus(`למחשב יידרשו ${distance} מהלכים מיטביים`, "warn");
         }
       } else {
-        if (state.solutionRevealed) {
+        if (!supportsExactAnalysis()) {
+          setStatus("חידה חופשית בלי רמזים ובלי פתרון מיטבי", "ok");
+        } else if (state.solutionRevealed) {
           setStatus(distance === 0 ? "מסודר" : `נשארו לפחות ${distance} מהלכים מיטביים`, "ok");
         } else {
           setStatus(distance === 0 ? "מסודר" : "החידה מוכנה", "ok");
@@ -1263,7 +1613,9 @@
       updateStats();
       syncEditorInput();
       renderStack();
+      renderEditorList();
       renderOptimalPath();
+      updateVictoryBanner();
     }
 
     async function resetBoard() {
@@ -1271,19 +1623,22 @@
       state.history = [];
       state.lastHintFlip = null;
       state.solutionRevealed = false;
-      await ensureAnalysis(state.count);
+      state.celebrated = false;
+      if (supportsExactAnalysis()) {
+        await ensureAnalysis(state.count);
+      }
       const analysis = getAnalysisForCurrentState();
 
       if (state.mode === "solve") {
         state.stack = randomStack(state.count);
         state.startingStack = [...state.stack];
-        state.initialDistance = getDistance(state.stack);
-        setStatus("חידה חדשה מוכנה", "ok");
+        state.initialDistance = supportsExactAnalysis() ? getDistance(state.stack) : null;
+        setStatus(supportsExactAnalysis() ? "חידה חדשה מוכנה" : "חידה חדשה מוכנה בלי חישוב מיטבי", "ok");
       } else {
         state.stack = sortedStack(state.count);
         state.startingStack = [...state.stack];
         state.initialDistance = 0;
-        setStatus(`הקושי המקסימלי ל-${state.count} הוא ${analysis.maxDistance}`, "ok");
+        setStatus(supportsExactAnalysis() ? `הקושי המקסימלי ל-${state.count} הוא ${analysis.maxDistance}` : "עריכת חידה חופשית ללא חישוב מיטבי", "ok");
       }
 
       elements.loadingFill.style.width = "100%";
@@ -1293,15 +1648,19 @@
     }
 
     async function showOptimalSolution() {
-      if (state.solving) return;
-      if (!state.solutionRevealed) {
-        state.solutionRevealed = true;
-        renderAll();
-        setStatus("הפתרון המיטבי נחשף", "warn");
-        focusBoard();
+      if (state.solving || !supportsExactAnalysis()) return;
+      if (state.solutionRevealed) {
+        await playOptimalSolution();
         return;
       }
+      state.solutionRevealed = true;
+      renderAll();
+      setStatus("הפתרון המיטבי נחשף", "warn");
+      focusBoard();
+    }
 
+    async function playOptimalSolution() {
+      if (state.solving || !supportsExactAnalysis()) return;
       const path = getOptimalPath(state.stack);
       if (!path.length) {
         setStatus("הערימה כבר מסודרת", "ok");
@@ -1352,8 +1711,29 @@
       state.history = [];
       state.startingStack = [...state.stack];
       state.solutionRevealed = false;
+      state.celebrated = false;
       renderAll();
       postMoveUpdate();
+      focusBoard();
+    }
+
+    async function switchBuildToSolveCurrentPuzzle() {
+      if (state.mode !== "build" || state.solving || state.animating) return;
+      state.mode = "solve";
+      state.moves = 0;
+      state.history = [];
+      state.solutionRevealed = false;
+      state.celebrated = false;
+      state.startingStack = [...state.stack];
+      state.initialDistance = supportsExactAnalysis() ? getDistance(state.stack) : null;
+      renderAll();
+      postMoveUpdate();
+      setStatus(
+        supportsExactAnalysis()
+          ? `עברת למצב חידה. הפתרון המיטבי מכאן הוא ${state.initialDistance} מהלכים`
+          : "עברת למצב חידה. מעל 8 אין חישוב מיטבי, אבל אפשר להמשיך לפתור ידנית",
+        "ok"
+      );
       focusBoard();
     }
 
@@ -1367,6 +1747,7 @@
       state.history = [];
       state.startingStack = [...state.stack];
       state.solutionRevealed = false;
+      state.celebrated = false;
       renderAll();
       postMoveUpdate();
       focusBoard();
@@ -1382,11 +1763,26 @@
       elements.undoButton.addEventListener("click", undoMove);
       elements.hintButton.addEventListener("click", showHint);
       elements.solveButton.addEventListener("click", showOptimalSolution);
+      elements.playSolutionButton.addEventListener("click", playOptimalSolution);
+      elements.inlinePlaySolutionButton.addEventListener("click", playOptimalSolution);
       elements.hardestButton.addEventListener("click", loadHardestPuzzle);
       elements.helpButton.addEventListener("click", toggleHelp);
       elements.applyOrderButton.addEventListener("click", applyManualOrder);
-      elements.controlsTab.addEventListener("click", () => setMobileView("controls"));
-      elements.boardTab.addEventListener("click", () => focusBoard());
+      elements.playThisPuzzleButton.addEventListener("click", switchBuildToSolveCurrentPuzzle);
+      elements.victoryRestartButton.addEventListener("click", resetBoard);
+      elements.settingsButton.addEventListener("click", () => setSettingsOpen(true));
+      elements.closeSettingsButton.addEventListener("click", () => setSettingsOpen(false));
+      elements.controlsScrim.addEventListener("click", () => setSettingsOpen(false));
+      elements.quickActionButtons.forEach((button) => {
+        button.addEventListener("click", async () => {
+          const action = button.dataset.action;
+          if (action === "restart") await resetBoard();
+          if (action === "undo") undoMove();
+          if (action === "hint") showHint();
+          if (action === "reveal-solution") await showOptimalSolution();
+          if (action === "play-solution") await playOptimalSolution();
+        });
+      });
       elements.orderInput.addEventListener("keydown", (event) => {
         if (event.key === "Enter") {
           event.preventDefault();
@@ -1400,20 +1796,27 @@
           state.mode = card.dataset.mode;
           state.solutionRevealed = false;
           await resetBoard();
-          setMobileView(state.mode === "build" ? "controls" : "board");
+          setSettingsOpen(false);
         });
       }
 
       window.addEventListener("resize", () => {
         renderStack(state.lastHintFlip);
+        renderEditorList();
         if (!isMobileLayout()) {
-          setMobileView("board");
+          setSettingsOpen(false);
+        }
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setSettingsOpen(false);
         }
       });
     }
 
     async function init() {
-      setMobileView(isMobileLayout() ? "controls" : "board");
+      setSettingsOpen(false);
       bindEvents();
       await resetBoard();
     }
