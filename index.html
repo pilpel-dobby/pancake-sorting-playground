@@ -465,6 +465,10 @@
       margin-top: 2px;
     }
 
+    .quick-action-button.hidden-action {
+      display: none;
+    }
+
     .icon-button {
       display: inline-flex;
       align-items: center;
@@ -735,11 +739,42 @@
 
     @media (max-width: 560px) {
       body {
-        padding: 10px;
+        min-height: 100svh;
+        padding: 8px;
+        overflow-x: hidden;
+      }
+
+      .page {
+        gap: 10px;
+        width: 100%;
+      }
+
+      .layout,
+      .board {
+        width: 100%;
+        min-width: 0;
       }
 
       .hero {
-        padding: 18px 16px;
+        padding: 14px 14px 12px;
+        border-radius: 18px;
+        width: 100%;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+      }
+
+      h1 {
+        max-width: 100%;
+        font-size: clamp(1.35rem, 5.9vw, 1.9rem);
+        line-height: 1;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      #headline {
+        font-size: 0.92rem;
       }
 
       .hero p,
@@ -751,41 +786,89 @@
       }
 
       .panel {
-        padding: 14px;
+        padding: 12px;
       }
 
-      .stack-zone {
-        min-height: 320px;
+      .board {
+        gap: 10px;
       }
 
-      .stack {
-        width: min(100%, 280px);
+      .status-bar {
+        padding: 12px;
+        gap: 10px;
       }
 
-      .pancake {
-        height: 42px;
+      .status-copy .mini-note {
+        display: none;
       }
 
-      .pancake-label {
-        font-size: 0.92rem;
+      .status-pill {
+        padding: 7px 10px;
+        font-size: 0.84rem;
       }
 
-      .tag {
-        padding: 4px 8px;
+      .loading-bar {
+        height: 8px;
       }
 
       .quick-actions {
-        gap: 8px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
       }
 
-      .icon-button {
-        flex: 1 1 calc(50% - 8px);
+      .quick-action-button {
+        width: 100%;
+        min-height: 52px;
         min-width: 0;
-        padding-inline: 10px;
+        padding: 0;
+        border-radius: 16px;
       }
 
-      .icon-button .text {
-        font-size: 0.88rem;
+      .quick-action-button .text {
+        display: none;
+      }
+
+      .quick-action-button .icon {
+        font-size: 1.26rem;
+      }
+
+      .quick-action-button.is-wide {
+        grid-column: 1 / -1;
+        min-height: 40px;
+      }
+
+      .quick-action-button.hidden-action {
+        display: none;
+      }
+
+      .stack-zone {
+        min-height: 260px;
+        height: min(42svh, 310px);
+        padding: 12px 6px 8px;
+      }
+
+      .stack-card,
+      .aux-panel {
+        padding: 12px;
+      }
+
+      .stack {
+        width: min(100%, 250px);
+        gap: 6px;
+      }
+
+      .pancake {
+        height: 38px;
+      }
+
+      .pancake-label {
+        font-size: 0.84rem;
+      }
+
+      .tag {
+        padding: 3px 7px;
       }
     }
   </style>
@@ -905,11 +988,11 @@
         </div>
 
         <div class="quick-actions" aria-label="פעולות מהירות">
-          <button class="ghost icon-button" type="button" data-action="restart"><span class="icon">+</span><span class="text">חדשה</span></button>
-          <button class="ghost icon-button" type="button" data-action="undo"><span class="icon">↺</span><span class="text">בטל</span></button>
-          <button class="ghost icon-button" type="button" data-action="hint"><span class="icon">💡</span><span class="text">רמז</span></button>
-          <button class="ghost icon-button" type="button" data-action="reveal-solution"><span class="icon">≡</span><span class="text">פתרון</span></button>
-          <button class="ghost icon-button" type="button" data-action="play-solution"><span class="icon">▶</span><span class="text">נגן</span></button>
+          <button class="ghost icon-button quick-action-button" type="button" data-action="restart" aria-label="חידה חדשה" title="חידה חדשה"><span class="icon">+</span><span class="text">חדשה</span></button>
+          <button class="ghost icon-button quick-action-button" type="button" data-action="undo" aria-label="בטל מהלך" title="בטל מהלך"><span class="icon">↺</span><span class="text">בטל</span></button>
+          <button class="ghost icon-button quick-action-button" type="button" data-action="hint" aria-label="רמז" title="רמז"><span class="icon">💡</span><span class="text">רמז</span></button>
+          <button class="ghost icon-button quick-action-button" type="button" data-action="reveal-solution" aria-label="הצג פתרון" title="הצג פתרון"><span class="icon">≡</span><span class="text">פתרון</span></button>
+          <button class="ghost icon-button quick-action-button is-wide" type="button" data-action="play-solution" aria-label="נגן פתרון" title="נגן פתרון"><span class="icon">▶</span><span class="text">נגן</span></button>
         </div>
 
         <div id="victory-banner" class="victory-banner">
@@ -1270,6 +1353,8 @@
       const analysis = getAnalysisForCurrentState();
       const distance = getDistance(state.stack);
       const best = storage.getBest();
+      const canRevealSolution = state.mode === "solve" && supportsExactAnalysis();
+      const canPlaySolution = canRevealSolution && state.solutionRevealed && getOptimalPath(state.stack).length > 0;
       elements.movesValue.textContent = state.moves.toLocaleString("he-IL");
       elements.distanceValue.textContent = supportsExactAnalysis() ? (distance ?? "-") : "לא זמין";
       elements.maxDistanceValue.textContent = supportsExactAnalysis() && analysis ? analysis.maxDistance : "לא זמין";
@@ -1297,9 +1382,9 @@
       }
       elements.undoButton.disabled = state.solving || state.animating || state.history.length === 0;
       elements.hintButton.disabled = state.solving || state.animating || state.mode !== "solve" || !supportsExactAnalysis();
-      elements.solveButton.disabled = state.solving || state.animating || state.mode !== "solve" || !supportsExactAnalysis();
-      const canPlaySolution = state.mode === "solve" && supportsExactAnalysis() && state.solutionRevealed && getOptimalPath(state.stack).length > 0;
+      elements.solveButton.disabled = state.solving || state.animating || !canRevealSolution;
       elements.playSolutionButton.disabled = state.solving || state.animating || !canPlaySolution;
+      elements.playSolutionButton.style.display = state.solutionRevealed ? "inline-flex" : "none";
       elements.inlinePlaySolutionButton.disabled = state.solving || state.animating || !canPlaySolution;
       elements.inlinePlaySolutionButton.style.display = canPlaySolution ? "inline-flex" : "none";
       elements.hardestButton.disabled = state.solving || state.animating || !supportsExactAnalysis();
@@ -1310,6 +1395,9 @@
         if (action === "hint") button.disabled = elements.hintButton.disabled;
         if (action === "reveal-solution") button.disabled = elements.solveButton.disabled;
         if (action === "play-solution") button.disabled = !canPlaySolution || state.solving || state.animating;
+        if (action === "play-solution") {
+          button.classList.toggle("hidden-action", !state.solutionRevealed);
+        }
       });
     }
 
