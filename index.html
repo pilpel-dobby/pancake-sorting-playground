@@ -126,6 +126,12 @@
       gap: 12px;
     }
 
+    .controls-body {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
     .section-title {
       margin: 0 0 10px;
       font-size: 1.02rem;
@@ -671,10 +677,15 @@
       .controls {
         display: none;
         position: fixed;
-        inset: 12px 12px auto 12px;
-        top: 12px;
-        max-height: calc(100vh - 24px);
-        overflow: auto;
+        inset:
+          max(12px, env(safe-area-inset-top, 0px))
+          12px
+          max(12px, env(safe-area-inset-bottom, 0px))
+          12px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
         z-index: 30;
         box-shadow: 0 28px 80px rgba(75, 48, 19, 0.26);
       }
@@ -685,10 +696,19 @@
 
       .controls-header {
         display: flex;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding-bottom: 4px;
+        background: inherit;
       }
 
       .settings-button {
         display: inline-flex;
+      }
+
+      .button-grid {
+        display: none;
       }
 
       body[data-settings-open="true"] .controls-scrim {
@@ -757,6 +777,15 @@
         padding: 14px 14px 12px;
         border-radius: 18px;
         width: 100%;
+      }
+
+      .controls {
+        inset:
+          max(8px, env(safe-area-inset-top, 0px))
+          8px
+          max(8px, env(safe-area-inset-bottom, 0px))
+          8px;
+        padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
       }
 
       .eyebrow {
@@ -879,86 +908,89 @@
           <strong>הגדרות המשחק</strong>
           <button id="close-settings-button" class="ghost icon-button" type="button"><span class="icon">×</span><span class="text">סגור</span></button>
         </div>
-        <div>
-          <h2 class="section-title">מצב משחק</h2>
-          <div class="mode-grid">
-            <button class="mode-card active" data-mode="solve" type="button">
-              <strong>מצב חידה</strong>
-              <span>המחשב מגריל ערימה, ואתה מנסה ליישר אותה בכמה שפחות הפיכות.</span>
-            </button>
-            <button class="mode-card" data-mode="build" type="button">
-              <strong>עורך חידה</strong>
-              <span>אתה קובע את הסדר ובודק כמה מהלכים פתרון מיטבי ידרוש.</span>
-            </button>
+        <div class="controls-body">
+          <div>
+            <h2 class="section-title">מצב משחק</h2>
+            <div class="mode-grid">
+              <button class="mode-card active" data-mode="solve" type="button">
+                <strong>מצב חידה</strong>
+                <span>המחשב מגריל ערימה, ואתה מנסה ליישר אותה בכמה שפחות הפיכות.</span>
+              </button>
+              <button class="mode-card" data-mode="build" type="button">
+                <strong>עורך חידה</strong>
+                <span>אתה קובע את הסדר ובודק כמה מהלכים פתרון מיטבי ידרוש.</span>
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="count-select">כמות פנקייקים</label>
-          <select id="count-select">
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5" selected>5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-            <option value="9">9</option>
-            <option value="10">10</option>
-            <option value="11">11</option>
-            <option value="12">12</option>
-          </select>
-          <div class="hint" id="analysis-note">עד 8 כדי לאפשר חישוב מיטבי מלא בתוך הדפדפן.</div>
-        </div>
+          <div class="field">
+            <label for="count-select">כמות פנקייקים</label>
+            <select id="count-select">
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+            </select>
+            <div class="hint" id="analysis-note">עד 8 כדי לאפשר חישוב מיטבי מלא בתוך הדפדפן.</div>
+          </div>
 
-        <div class="button-grid">
-          <button id="restart-button" class="primary icon-button" type="button"><span class="icon">+</span><span class="text">חידה נוספת</span></button>
-          <button id="undo-button" class="ghost icon-button" type="button"><span class="icon">↺</span><span class="text">בטל</span></button>
-          <button id="hint-button" class="ghost icon-button" type="button"><span class="icon">💡</span><span class="text">רמז</span></button>
-          <button id="solve-button" class="secondary icon-button" type="button"><span class="icon">≡</span><span class="text">הצג פתרון</span></button>
-          <button id="play-solution-button" class="secondary icon-button" type="button"><span class="icon">▶</span><span class="text">נגן פתרון</span></button>
-          <button id="hardest-button" class="ghost icon-button" type="button"><span class="icon">★</span><span class="text">חידה קשה</span></button>
+          <div class="button-grid">
+            <button id="restart-button" class="primary icon-button" type="button"><span class="icon">+</span><span class="text">חידה נוספת</span></button>
+            <button id="undo-button" class="ghost icon-button" type="button"><span class="icon">↺</span><span class="text">בטל</span></button>
+            <button id="hint-button" class="ghost icon-button" type="button"><span class="icon">💡</span><span class="text">רמז</span></button>
+            <button id="solve-button" class="secondary icon-button" type="button"><span class="icon">≡</span><span class="text">הצג פתרון</span></button>
+            <button id="play-solution-button" class="secondary icon-button" type="button"><span class="icon">▶</span><span class="text">נגן פתרון</span></button>
+            <button id="hardest-button" class="ghost icon-button" type="button"><span class="icon">★</span><span class="text">חידה קשה</span></button>
+          </div>
+
           <button id="help-button" class="ghost help-toggle" type="button">עזרה והוראות</button>
-        </div>
 
-        <div id="help-panel" class="help-panel">
-          <div class="help-list">
-            <div><strong>מטרת החידה:</strong> להגיע ל־1 למעלה ולגדול ביותר למטה.</div>
-            <div><strong>כל קליק על פנקייק:</strong> הופך את כל הערימה שמעליו כולל אותו.</div>
-            <div><strong>מצב חידה:</strong> משחקים בלי לראות את הפתרון מראש, ואם רוצים אפשר לחשוף אותו בלחיצה.</div>
-            <div><strong>עורך חידה:</strong> בונים סדר ידני או טוענים מקרה קשה ובודקים את הקושי שלו.</div>
+          <div id="help-panel" class="help-panel">
+            <div class="help-list">
+              <div><strong>מטרת החידה:</strong> להגיע ל־1 למעלה ולגדול ביותר למטה.</div>
+              <div><strong>כל קליק על פנקייק:</strong> הופך את כל הערימה שמעליו כולל אותו.</div>
+              <div><strong>מצב חידה:</strong> משחקים בלי לראות את הפתרון מראש, ואם רוצים אפשר לחשוף אותו בלחיצה.</div>
+              <div><strong>עורך חידה:</strong> בונים סדר ידני או טוענים מקרה קשה ובודקים את הקושי שלו.</div>
+            </div>
+            <div class="hint">
+              לקריאה נוספת:
+              <a href="https://en.wikipedia.org/wiki/Pancake_sorting" target="_blank" rel="noreferrer">Pancake sorting בוויקיפדיה</a>
+            </div>
           </div>
-          <div class="hint">
-            לקריאה נוספת:
-            <a href="https://en.wikipedia.org/wiki/Pancake_sorting" target="_blank" rel="noreferrer">Pancake sorting בוויקיפדיה</a>
-          </div>
-        </div>
 
-        <div>
-          <h2 class="section-title">מדדים</h2>
-          <div class="stats-grid">
-            <div class="stat">
-              <div class="stat-label">מהלכים שלך</div>
-              <div class="stat-value" id="moves-value">0</div>
-            </div>
-            <div class="stat">
-              <div class="stat-label">קושי מיטבי</div>
-              <div class="stat-value" id="distance-value">-</div>
-            </div>
-            <div class="stat">
-              <div class="stat-label">שיא קושי ל-n</div>
-              <div class="stat-value" id="max-distance-value">-</div>
-            </div>
-            <div class="stat">
-              <div class="stat-label">חישוב</div>
-              <div class="stat-value" id="state-count-value">-</div>
-            </div>
-            <div class="stat">
-              <div class="stat-label">שיא אישי</div>
-              <div class="stat-value" id="best-score-value">-</div>
-            </div>
-            <div class="stat">
-              <div class="stat-label">סטטוס יעד</div>
-              <div class="stat-value" id="target-value">-</div>
+          <div>
+            <h2 class="section-title">מדדים</h2>
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="stat-label">מהלכים שלך</div>
+                <div class="stat-value" id="moves-value">0</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">קושי מיטבי</div>
+                <div class="stat-value" id="distance-value">-</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">שיא קושי ל-n</div>
+                <div class="stat-value" id="max-distance-value">-</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">חישוב</div>
+                <div class="stat-value" id="state-count-value">-</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">שיא אישי</div>
+                <div class="stat-value" id="best-score-value">-</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">סטטוס יעד</div>
+                <div class="stat-value" id="target-value">-</div>
+              </div>
             </div>
           </div>
         </div>
