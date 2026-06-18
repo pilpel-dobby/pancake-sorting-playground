@@ -322,7 +322,10 @@
     }
 
     .stack-zone {
-      min-height: 520px;
+      --stack-gap: 10px;
+      --pancake-height: 56px;
+      --stack-zone-min-height: 520px;
+      min-height: var(--stack-zone-min-height);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -362,14 +365,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: var(--stack-gap);
       position: relative;
       z-index: 1;
     }
 
     .pancake {
       position: relative;
-      height: 56px;
+      height: var(--pancake-height);
       border: 1px solid rgba(113, 67, 31, 0.18);
       border-radius: 999px;
       background:
@@ -709,7 +712,7 @@
       }
 
       .stack-zone {
-        min-height: 360px;
+        min-height: var(--stack-zone-min-height, 360px);
         padding: 16px 8px 10px;
       }
 
@@ -721,11 +724,6 @@
 
       .stack {
         width: min(100%, 320px);
-        gap: 8px;
-      }
-
-      .pancake {
-        height: 48px;
       }
 
       .stat {
@@ -844,8 +842,8 @@
       }
 
       .stack-zone {
-        min-height: 260px;
-        height: min(42svh, 310px);
+        min-height: var(--stack-zone-min-height, 260px);
+        height: min(46svh, 350px);
         padding: 12px 6px 8px;
       }
 
@@ -856,11 +854,6 @@
 
       .stack {
         width: min(100%, 250px);
-        gap: 6px;
-      }
-
-      .pancake {
-        height: 38px;
       }
 
       .pancake-label {
@@ -1438,9 +1431,14 @@
       elements.stack.innerHTML = "";
       const compact = window.innerWidth <= 560;
       const medium = window.innerWidth <= 920;
+      const metrics = getStackMetrics();
       const maxWidth = compact ? 250 : medium ? 300 : 360;
       const minWidth = compact ? 92 : medium ? 108 : 130;
       const spread = maxWidth - minWidth;
+
+      elements.stack.style.setProperty("--stack-gap", `${metrics.gap}px`);
+      elements.stack.style.setProperty("--pancake-height", `${metrics.height}px`);
+      elements.stack.parentElement.style.setProperty("--stack-zone-min-height", `${metrics.zoneMinHeight}px`);
 
       state.stack.forEach((value, index) => {
         const pancake = document.createElement("button");
@@ -1463,6 +1461,30 @@
         pancake.append(label);
         elements.stack.append(pancake);
       });
+    }
+
+    function getStackMetrics() {
+      const compact = window.innerWidth <= 560;
+      const medium = window.innerWidth <= 920;
+
+      if (compact) {
+        if (state.count >= 11) return { height: 22, gap: 2, zoneMinHeight: 300 };
+        if (state.count >= 9) return { height: 25, gap: 3, zoneMinHeight: 300 };
+        if (state.count >= 7) return { height: 30, gap: 4, zoneMinHeight: 292 };
+        return { height: 38, gap: 6, zoneMinHeight: 260 };
+      }
+
+      if (medium) {
+        if (state.count >= 11) return { height: 28, gap: 3, zoneMinHeight: 380 };
+        if (state.count >= 9) return { height: 32, gap: 4, zoneMinHeight: 380 };
+        if (state.count >= 7) return { height: 40, gap: 6, zoneMinHeight: 372 };
+        return { height: 48, gap: 8, zoneMinHeight: 360 };
+      }
+
+      if (state.count >= 11) return { height: 34, gap: 4, zoneMinHeight: 470 };
+      if (state.count >= 9) return { height: 40, gap: 5, zoneMinHeight: 490 };
+      if (state.count >= 7) return { height: 48, gap: 8, zoneMinHeight: 520 };
+      return { height: 56, gap: 10, zoneMinHeight: 520 };
     }
 
     function renderEditorList() {
